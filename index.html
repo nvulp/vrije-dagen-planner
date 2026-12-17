@@ -124,6 +124,25 @@ input[type=number],input[type=date],input[type=text]{width:100%;background:var(-
 .footer-bottom{border-top:1px solid var(--line);margin-top:16px;padding-top:12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
 @media(max-width:600px){.seo-section{width:calc(100% - 28px);padding:18px}.site-footer{width:calc(100% - 28px)}.footer-bottom{display:block}.footer-bottom span{display:block;margin-top:4px}}
 
+
+/* Extra functies */
+.acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+.opt{margin:18px 0}
+.opt p.sub{margin:-8px 0 16px;color:var(--mute);font-size:14px}
+.opt .ctl{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:end}
+.opt label{display:flex;flex-direction:column;font-size:13px;color:var(--mute);gap:4px}
+.opt input,.opt select{width:190px;background:var(--fill);border:0;border-radius:10px;padding:9px 12px;font:inherit;font-size:16px;color:var(--ink)}
+.opt option{background:var(--surface);color:var(--ink)}
+.opt .sum{margin:18px 0 6px;font-weight:600}
+.blk{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:.5px solid var(--line)}
+.blk span:last-child{color:var(--mute);text-align:right}
+dialog{border:0;border-radius:20px;padding:24px;max-width:440px;width:calc(100% - 32px);background:var(--surface);color:var(--ink)}
+dialog::backdrop{background:rgba(0,0,0,.4)}
+dialog p{color:var(--mute);margin:0}
+dialog .rows{display:block;max-height:240px;margin-top:12px}
+dialog input{width:100%;margin-top:14px;background:var(--fill);border:0;border-radius:10px;padding:9px 12px}
+.foot-links{display:flex;flex-wrap:wrap;gap:8px 18px;margin-top:14px}
+.site-footer a{color:var(--ink)}
 </style>
 </head>
 <body>
@@ -170,6 +189,17 @@ input[type=number],input[type=date],input[type=text]{width:100%;background:var(-
   <span class="msg" id="msg" role="status">Weekenden en feestdagen tellen niet mee.</span>
 </div>
 
+<section class="panel opt">
+  <h2>Brugdagen-optimizer</h2>
+  <p class="sub">Vul in hoeveel dagen je wilt inzetten. Wij zoeken de slimste combinatie met weekenden en feestdagen.</p>
+  <div class="ctl">
+    <label>Aantal verlofdagen<input type="number" id="oN" min="1" max="120" value="25"></label>
+    <label>Ik wil liever<select id="oK"><option value="3">Een paar lange vakanties</option><option value="6" selected>Een mix</option><option value="12">Veel korte breaks</option></select></label>
+    <button class="btn primary" id="oGo" type="button">Bereken</button>
+  </div>
+  <div id="oOut" aria-live="polite"></div>
+</section>
+
 <div class="cal" id="cal"></div>
 <div class="legend">
   <span><i style="background:var(--used)"></i>Vrije dag</span>
@@ -181,10 +211,12 @@ input[type=number],input[type=date],input[type=text]{width:100%;background:var(-
 <section class="panel list">
   <h2>Geplande dagen <span id="cnt" style="color:var(--mute);font-weight:500"></span></h2>
   <div class="rows" id="rows"></div>
+  <div class="acts"><button class="btn primary" type="button" id="shareBtn">Deel mijn planning</button><button class="btn" type="button" id="resetBtn">Reset</button></div>
 </section>
 
 <section class="panel list">
-  <h2>Huisstijl</h2>
+  <h2>Personaliseren</h2>
+  <p style="margin:-8px 0 16px;color:var(--mute);font-size:14px">Maak de planner van jou: pas hem aan naar je bedrijfshuisstijl of maak hem persoonlijk met je eigen naam en kleur.</p>
   <div class="f">
     <label>Bedrijfsnaam<input type="text" id="cn" maxlength="40"></label>
     <label>Naam medewerker (op de export)<input type="text" id="pn" maxlength="40"></label>
@@ -205,7 +237,7 @@ input[type=number],input[type=date],input[type=text]{width:100%;background:var(-
   <p>De planner maakt onderscheid tussen wettelijke vakantiedagen, bovenwettelijke vakantiedagen, overgedragen dagen en extra dagen zoals ADV. Zo kun je verschillende onderdelen van je verlofsaldo bij elkaar optellen en gedurende het jaar bijhouden. De stand van zaken wordt direct bijgewerkt wanneer je dagen toevoegt, aanpast of verwijdert. Je kunt je planning bovendien exporteren naar PDF of Excel, bijvoorbeeld om deze te bewaren of met je werkgever te bespreken.</p>
 
   <h3>Een overzichtelijke jaarplanner</h3>
-  <p>De kalender toont het hele jaar met weeknummers. Feestdagen en weekenden zijn herkenbaar weergegeven, zodat je snel ziet welke werkdagen geschikt zijn om vrij te nemen. Je kunt tussen kalenderjaren wisselen en de huisstijl aanpassen met een bedrijfsnaam, medewerkersnaam en eigen kleur. De gegevens worden lokaal in je browser bewaard. Gebruik je een andere browser of een ander apparaat, dan worden je gegevens niet automatisch meegenomen.</p>
+  <p>De kalender toont het hele jaar met weeknummers. Feestdagen en weekenden zijn herkenbaar weergegeven, zodat je snel ziet welke werkdagen geschikt zijn om vrij te nemen. Je kunt tussen kalenderjaren wisselen en de planner personaliseren met een bedrijfsnaam, medewerkersnaam en eigen kleur. De gegevens worden lokaal in je browser bewaard. Gebruik je een andere browser of een ander apparaat, dan worden je gegevens niet automatisch meegenomen.</p>
 
   <div class="seo-faq">
     <h3>Veelgestelde vragen over vakantiedagen</h3>
@@ -223,7 +255,7 @@ input[type=number],input[type=date],input[type=text]{width:100%;background:var(-
     </details>
     <details>
       <summary>Kan ik mijn verlofplanning bewaren of delen?</summary>
-      <p>Ja. Exporteer je overzicht naar PDF of Excel. Je invoer wordt daarnaast lokaal in de browser opgeslagen.</p>
+      <p>Ja. Deel je planning met een link, of exporteer je overzicht naar PDF of Excel. Je invoer wordt daarnaast lokaal in de browser opgeslagen.</p>
     </details>
   </div>
 </section>
@@ -240,7 +272,16 @@ input[type=number],input[type=date],input[type=text]{width:100%;background:var(-
     <span>© <span id="footerYear">2027</span> Vrije Dagen Planner</span>
     <span>Gratis te gebruiken · Geen account nodig</span>
   </div>
+  <nav class="foot-links" aria-label="Meer">
+    <a href="brugdagen-2027.html">Brugdagen 2027</a>
+    <a href="feestdagen-2027.html">Feestdagen 2027</a>
+    <a href="schoolvakanties-2027.html">Schoolvakanties 2027</a>
+    <!-- TODO: vervang JOUW-PROFIEL door je LinkedIn -->
+    <span>Gemaakt door <a href="https://www.linkedin.com/in/JOUW-PROFIEL" target="_blank" rel="noopener">Nick</a></span>
+  </nav>
 </footer>
+
+<dialog id="dlg"><h2 id="dT"></h2><p id="dP"></p><div id="dB"></div><div class="acts" id="dA"></div></dialog>
 
 <script>
 const $=s=>document.querySelector(s);
@@ -413,8 +454,105 @@ function exportPdf(){
 }
 $('#xPdf').onclick=exportPdf;$('#xXls').onclick=exportXls;
 
+/* Dialoog */
+function dialog(title,text,buttons,body){
+  const d=$('#dlg');$('#dT').textContent=title;$('#dP').textContent=text;
+  $('#dB').replaceChildren(...(body?[body]:[]));
+  $('#dA').replaceChildren(...buttons.map(([label,fn,primary])=>{const b=document.createElement('button');b.type='button';b.className='btn'+(primary?' primary':'');b.textContent=label;b.onclick=()=>{d.close();if(fn)fn()};return b}));
+  if(!d.open)d.showModal();
+}
+
+/* Brugdagen-optimizer */
+function bestBlocks(N,K){
+  const days=[],today=keyD(new Date());
+  for(let d=new Date(year,0,1);d.getFullYear()===year;d.setDate(d.getDate()+1)){
+    const k=keyD(d),w=d.getDay(),free=w===0||w===6||!!H[k]||!!S.off[k];
+    days.push({k,free,past:!free&&k<today});
+  }
+  const L=days.length,MAX=30,f=Array.from({length:L+2},()=>Array.from({length:N+1},()=>new Float64Array(K+1))),
+    c=Array.from({length:L},()=>Array.from({length:N+1},()=>new Int16Array(K+1).fill(-1)));
+  for(let i=L-1;i>=0;i--)for(let n=0;n<=N;n++)for(let q=1;q<=K;q++){
+    let best=f[i+1][n][q],pick=-1;
+    if(i===0||!days[i-1].free){
+      let cost=0;
+      for(let j=i;j<L&&j<i+MAX;j++){
+        if(days[j].past)break;
+        if(!days[j].free&&++cost>n)break;
+        if(!cost||(j+1<L&&days[j+1].free))continue;
+        const len=j-i+1;if(len<3)continue;
+        const v=len-cost*.001+f[Math.min(j+2,L+1)][n-cost][q-1];
+        if(v>best+1e-9){best=v;pick=j}
+      }
+    }
+    f[i][n][q]=best;c[i][n][q]=pick;
+  }
+  const out=[];let i=0,n=N,q=K;
+  while(i<L&&q>0){const j=c[i][n][q];if(j<0){i++;continue}
+    const b=days.slice(i,j+1),take=b.filter(x=>!x.free).map(x=>x.k);
+    out.push({from:b[0].k,to:b[b.length-1].k,len:b.length,take});
+    n-=take.length;q--;i=j+2}
+  return out;
+}
+const shortD=k=>parse(k).toLocaleDateString('nl-NL',{day:'numeric',month:'short'});
+function optimize(){
+  const o=$('#oOut'),N=Math.max(1,Math.min(120,Math.round(+$('#oN').value)||0));$('#oN').value=N;
+  o.textContent='';
+  const bl=bestBlocks(N,+$('#oK').value),p=document.createElement('p');p.className='sum';
+  if(!bl.length){p.textContent='Geen mogelijkheden meer gevonden in '+year+'. Kies een ander jaar.';o.appendChild(p);return}
+  const all=bl.flatMap(b=>b.take);
+  p.textContent='Met '+all.length+(all.length===1?' verlofdag':' verlofdagen')+' ben je '+bl.reduce((a,b)=>a+b.len,0)+' dagen aaneengesloten vrij in '+year+':';
+  o.appendChild(p);
+  bl.forEach(b=>{const r=document.createElement('div');r.className='blk';r.innerHTML='<span></span><span></span>';
+    r.firstChild.textContent=shortD(b.from)+' t/m '+shortD(b.to);r.lastChild.textContent=b.take.length+' opnemen, '+b.len+' dagen vrij';o.appendChild(r)});
+  const a=document.createElement('div');a.className='acts';
+  const add=document.createElement('button');add.type='button';add.className='btn primary';add.textContent='Zet in mijn planning';
+  add.onclick=()=>{all.forEach(k=>S.off[k]=+S.hpd||8);save();render();o.textContent='';say(all.length+' dagen toegevoegd.')};
+  a.appendChild(add);o.appendChild(a);
+}
+$('#oGo').onclick=optimize;
+$('#prev').addEventListener('click',()=>$('#oOut').textContent='');
+$('#next').addEventListener('click',()=>$('#oOut').textContent='');
+
+/* Delen: alleen datums en uren, geen namen of saldo */
+function shareLink(){
+  const ks=Object.keys(S.off).sort();
+  if(!ks.length){dialog('Nog niets te delen','Plan eerst een paar vrije dagen in '+year+'.',[['Oké',null,true]]);return}
+  const url=location.href.split('#')[0]+'#plan='+year+'.'+ks.map(k=>k.slice(5,7)+k.slice(8)+(S.off[k]!==8?'_'+S.off[k]:'')).join('-');
+  const i=document.createElement('input');i.readOnly=true;i.value=url;i.onfocus=()=>i.select();
+  dialog('Deel je planning '+year,'Deze link bevat alleen je datums en uren. Geen namen of saldo.',[
+    ['Kopieer link',()=>{(navigator.clipboard?navigator.clipboard.writeText(url):Promise.reject()).then(()=>say('Link gekopieerd.')).catch(()=>prompt('Kopieer deze link:',url))},true],['Sluiten']],i);
+}
+function readShared(){
+  const m=/^#plan=(\d{4})\.([\d_.-]+)$/.exec(location.hash);if(!m)return;
+  const y=+m[1],off={},hs=holidays(y);
+  if(y<2000||y>2100)return;
+  for(const t of m[2].split('-')){
+    const x=/^(\d{2})(\d{2})(?:_(\d{1,2}(?:\.\d+)?))?$/.exec(t);if(!x)return;
+    const d=new Date(y,x[1]-1,+x[2]),h=x[3]===undefined?8:+x[3],k=keyD(d);
+    if(k!==y+'-'+x[1]+'-'+x[2]||!(h>0&&h<=24))return;
+    off[k]=h;
+  }
+  const clear=()=>history.replaceState(null,'',location.pathname+location.search);
+  const box=document.createElement('div');box.className='rows';
+  Object.keys(off).sort().forEach(k=>{const r=document.createElement('div');r.className='row';r.textContent=longD(k)+' · '+fmt(off[k])+' uur';box.appendChild(r)});
+  dialog('Gedeelde planning '+y,'Iemand deelt deze vrije dagen met je. Je eigen planning verandert pas als je ze toevoegt.',[
+    ['Voeg toe aan mijn planning',()=>{clear();if(y!==year)setYear(y);for(const k in off)if(!S.off[k]&&!H[k])S.off[k]=off[k];save();render();say('Gedeelde dagen toegevoegd.')},true],
+    ['Sluiten',clear]],box);
+  $('#dlg').oncancel=clear;
+}
+$('#shareBtn').onclick=()=>{$('#dlg').oncancel=null;shareLink()};
+window.addEventListener('hashchange',readShared);
+
+/* Reset */
+$('#resetBtn').onclick=()=>{$('#dlg').oncancel=null;dialog('Planning resetten','Dit kun je niet ongedaan maken. Wat wil je wissen?',[
+  ['Geplande dagen '+year,()=>{S.off={};save();render();say('Planning van '+year+' gewist.')}],
+  ['Alles, alle jaren',()=>{try{Object.keys(localStorage).filter(k=>k.startsWith('vakplan:')).forEach(k=>localStorage.removeItem(k))}catch(e){}
+    loadB();load();$('#cn').value=B.name;$('#pn').value=B.person;$('#cc').value=B.color;brand();inputs();render();$('#oOut').textContent='';say('Alles is gewist.')}],
+  ['Annuleren',null,true]])};
+
 document.getElementById('footerYear').textContent=new Date().getFullYear();
 loadB();load();swatches();$('#cn').value=B.name;$('#pn').value=B.person;brand();inputs();render();
+readShared();
 function fallbackDL(){DL={save:({filename,data})=>{const a=document.createElement('a'),u=URL.createObjectURL(new Blob([data]));a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);return Promise.resolve()}};$('#exp').hidden=false}
 try{if(window.claude&&claude.use)claude.use('downloads').then(x=>{if(x){DL=x;$('#exp').hidden=false}else fallbackDL()}).catch(fallbackDL);else fallbackDL()}catch(e){fallbackDL()}
 </script>
