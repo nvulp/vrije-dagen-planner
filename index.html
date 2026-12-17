@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="nl">
+<head>
+<meta charset="utf-8">
+<title>Vrije Dagen Planner 2027 | Vakantieplanner en verlofsaldo</title>
+<meta name="claude:search" content="Vrije Dagen Planner voor het hele jaar in het Nederlands, ook voor 2027: vakantieplanner en verlofsaldo bijhouden. Je vult je vakantiedagen in, klikt dagen aan in een jaarkalender of geeft een periode op, en elke vrije dag (standaard 8 uur) gaat van je saldo af. Toont feestdagen, opgenomen en resterende dagen en uren. Ook bruikbaar als verlofplanner of bouwvakplanner.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Plan al je vrije dagen voor 2026 en 2027 in één jaarkalender. Houd je verlofsaldo en vakantiedagen bij, met weeknummers en feestdagen, en exporteer naar PDF of Excel.">
+<meta name="keywords" content="vrije dagen planner, vakantieplanner, verlofsaldo, vakantiedagen bijhouden, vrije dagen 2027, vakantiedagen 2027, verlofplanner, jaarplanner vakantie, verlof berekenen, bouwvak planner, feestdagen 2027, weeknummers 2027">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="application-name" content="Vrije Dagen Planner">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="nl_NL">
+<meta property="og:site_name" content="Vrije Dagen Planner">
+<meta property="og:title" content="Vrije Dagen Planner 2027 | Vakantieplanner en verlofsaldo">
+<meta property="og:description" content="Plan snel en overzichtelijk al je vrije dagen voor het jaar. Zie direct wat er van je verlofsaldo overblijft.">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="Vrije Dagen Planner 2027 | Vakantieplanner en verlofsaldo">
+<meta name="twitter:description" content="Plan snel en overzichtelijk al je vrije dagen voor het jaar. Zie direct wat er van je verlofsaldo overblijft.">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Vrije Dagen Planner","alternateName":["Vakantieplanner","Verlofplanner"],"description":"Plan snel en overzichtelijk al je vrije dagen voor het jaar, houd je verlofsaldo bij en exporteer naar PDF of Excel.","applicationCategory":"ProductivityApplication","operatingSystem":"Alle moderne browsers","inLanguage":"nl","keywords":"vrije dagen 2027, vakantieplanner, verlofsaldo, vakantiedagen, feestdagen, weeknummers","featureList":["Jaarkalender met weeknummers en feestdagen","Verlofsaldo en vakantiedagen bijhouden","Vrije dagen en periodes plannen","Export naar PDF en Excel","Eigen bedrijfsnaam en huisstijlkleur"]}</script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+<style>
+:root{--used:#F0A92E;--usedink:#2A1D00;--bg:#F5F5F7;--surface:#FFFFFF;--ink:#1D1D1F;--mute:#6E6E73;--line:rgba(0,0,0,.09);--hol:#E8E8ED;--fill:rgba(120,120,128,.12);--ok:#248A3D;--bad:#D70015;--focus:#0071E3;--sh:0 1px 2px rgba(0,0,0,.04),0 8px 28px rgba(0,0,0,.05);box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#000;--surface:#1C1C1E;--ink:#F5F5F7;--mute:#98989D;--line:rgba(255,255,255,.12);--hol:#2C2C2E;--fill:rgba(120,120,128,.24);--ok:#30D158;--bad:#FF453A;--focus:#0A84FF;--sh:0 0 #0000;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#000;--surface:#1C1C1E;--ink:#F5F5F7;--mute:#98989D;--line:rgba(255,255,255,.12);--hol:#2C2C2E;--fill:rgba(120,120,128,.24);--ok:#30D158;--bad:#FF453A;--focus:#0A84FF;--sh:0 0 #0000;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.5 Aptos,-apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1120px;margin:0 auto;padding:32px 20px 64px}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:14px;margin-bottom:24px}
+h1{font-size:38px;line-height:1.08;margin:0 auto 0 0;font-weight:700;letter-spacing:-.035em}
+h2{font-size:21px;margin:0 0 16px;font-weight:600;letter-spacing:-.02em}
+.yr{display:flex;align-items:center;gap:8px}
+.yr:not(#exp){background:var(--fill);border-radius:980px;padding:3px}
+.yr:not(#exp) .btn{background:transparent;padding:3px 14px;font-size:20px;line-height:1.3}
+.yr:not(#exp) .btn:hover{background:var(--surface)}
+.yr b{font-weight:600;font-size:17px;min-width:58px;text-align:center;font-variant-numeric:tabular-nums}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer;transition:background .15s,transform .1s,filter .15s}
+.btn{border:0;background:var(--fill);border-radius:980px;padding:8px 18px;font-weight:500;font-size:15px}
+.btn:hover{filter:brightness(.95)}
+.btn:active{transform:scale(.97)}
+.btn.primary{background:var(--used);color:var(--usedink);font-weight:600}
+:focus-visible{outline:3px solid color-mix(in srgb,var(--focus) 55%,transparent);outline-offset:2px}
+.panel,.add,.mon{background:var(--surface);border-radius:20px;box-shadow:var(--sh),0 0 0 .5px var(--line)}
+.panel{padding:24px}
+.lead{margin:4px 0 28px;max-width:640px}
+.lead p{margin:0}
+.lead-t{font-size:clamp(18px,2.4vw,22px);line-height:1.25;font-weight:600;letter-spacing:-.02em}
+.lead-s{margin-top:6px!important;font-size:13px;color:var(--mute)}
+.top{display:grid;grid-template-columns:1fr 1.3fr;gap:16px}
+.fields{display:grid;grid-template-columns:1fr 96px;gap:10px 12px;align-items:center}
+.fields label{color:var(--mute)}
+.fields .sep{grid-column:1/-1;height:.5px;background:var(--line)}
+.fields input{text-align:right;font-variant-numeric:tabular-nums}
+input[type=number]::-webkit-inner-spin-button{opacity:1;margin-left:12px}
+input[type=number],input[type=date],input[type=text]{width:100%;background:var(--fill);border:0;border-radius:10px;padding:9px 12px;font-size:16px}
+.res{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.stat .lbl{color:var(--mute);font-weight:500;font-size:14px}
+.stat .num{font-size:42px;line-height:1.05;font-weight:600;letter-spacing:-.03em;font-variant-numeric:tabular-nums;margin-top:2px}
+.stat small{display:block;color:var(--mute)}
+.stat.rem .num{color:var(--ok)}
+.stat.rem.neg .num{color:var(--bad)}
+.bar{height:8px;background:var(--fill);border-radius:4px;overflow:hidden;margin-top:22px}
+.bar i{display:block;height:100%;background:var(--used);width:0;border-radius:4px;transition:width .4s cubic-bezier(.2,.8,.2,1)}
+.bar.neg i{background:var(--bad)}
+.warn{color:var(--bad);font-weight:500;margin:10px 0 0;min-height:1.5em}
+.add{display:flex;flex-wrap:wrap;gap:10px 14px;align-items:end;margin:18px 0;padding:18px 22px}
+.add label{display:flex;flex-direction:column;font-size:13px;color:var(--mute);gap:4px}
+.add input{width:180px}
+.msg{color:var(--mute);align-self:center;flex:1;min-width:180px;font-size:14px}
+.cal{display:grid;grid-template-columns:repeat(auto-fill,minmax(244px,1fr));gap:16px}
+.mon{padding:16px}
+.mon h3{margin:0 0 10px;font-size:19px;font-weight:600;letter-spacing:-.02em;display:flex;justify-content:space-between;align-items:baseline}
+.mon h3 span{color:var(--mute);font-weight:500;font-size:14px}
+.g{display:grid;grid-template-columns:24px repeat(7,1fr);gap:3px}
+.g .h{font-size:11px;color:var(--mute);text-align:center;font-weight:500;padding-bottom:2px}
+.g .wk{font-size:11px;color:var(--mute);display:grid;place-items:center;opacity:.7;font-variant-numeric:tabular-nums}
+.d{aspect-ratio:1;border:0;border-radius:50%;background:transparent;padding:0;font-size:14px;position:relative;font-variant-numeric:tabular-nums}
+.d:not(:disabled):hover{background:var(--fill)}
+.d.we{color:var(--mute);background:color-mix(in srgb,var(--hol) 60%,transparent)}
+.d.hol{background:transparent;color:var(--mute);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--mute) 40%,transparent)}
+.d.off{background:var(--used);color:var(--usedink);font-weight:600}
+.d.off:not(:disabled):hover{background:var(--used);filter:brightness(.93)}
+.d.today{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.d small{position:absolute;right:1px;bottom:1px;font-size:9px;line-height:1}
+.d:disabled{cursor:default}
+.legend{display:flex;flex-wrap:wrap;gap:18px;color:var(--mute);font-size:14px;margin:16px 4px 22px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:50%;vertical-align:-2px;margin-right:6px}
+.list{margin-top:16px}
+.rows{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:0 28px;max-height:420px;overflow-y:auto}
+.row{display:flex;align-items:center;gap:8px;padding:7px 0;border-bottom:.5px solid var(--line)}
+.row span{flex:1}
+.row input{width:72px;text-align:right;padding:6px 10px}
+.row .x{border:0;background:transparent;font-size:20px;line-height:1;color:var(--mute);padding:2px 8px;border-radius:50%}
+.row .x:hover{color:var(--bad)}
+.empty{color:var(--mute);margin:0}
+.f{display:grid;gap:14px;max-width:460px}
+.f label{display:flex;flex-direction:column;gap:4px;color:var(--mute);font-size:14px}
+.lab{color:var(--mute);font-size:14px}
+.sw{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:6px}
+.sw button{width:30px;height:30px;border-radius:50%;border:2px solid var(--surface);box-shadow:0 0 0 .5px var(--line);padding:0}
+.sw button[aria-pressed=true]{box-shadow:0 0 0 2px var(--ink)}
+.sw input[type=color]{width:38px;height:32px;padding:0;border:0;border-radius:50%;background:none}
+@media (max-width:760px){.top{grid-template-columns:1fr}.stat .num{font-size:32px}h1{font-size:30px}}
+@media (prefers-reduced-motion:reduce){.bar i,button{transition:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+  <h1 id="ttl">Vrije Dagen Planner</h1>
+  <div class="yr"><button class="btn" id="prev" aria-label="Vorig jaar">‹</button><b id="year"></b><button class="btn" id="next" aria-label="Volgend jaar">›</button></div>
+  <div class="yr" id="exp" hidden><button class="btn" id="xPdf">Exporteer PDF</button><button class="btn primary" id="xXls">Exporteer Excel</button></div>
+</header>
+
+<div class="lead">
+  <p class="lead-t">Plan snel en overzichtelijk al je vrije dagen voor het jaar.</p>
+  <p class="lead-s">Klik een dag aan of geef een periode op en zie direct wat er van je saldo overblijft.</p>
+</div>
+
+<div class="top">
+  <section class="panel">
+    <h2>Mijn saldo</h2>
+    <div class="fields">
+      <label for="b0">Wettelijke dagen</label><input id="b0" type="number" min="0" step="0.5">
+      <label for="b1">Bovenwettelijke dagen</label><input id="b1" type="number" min="0" step="0.5">
+      <label for="b2">Overgedragen vorig jaar</label><input id="b2" type="number" min="0" step="0.5">
+      <label for="b3">Extra (ADV, overig)</label><input id="b3" type="number" min="0" step="0.5">
+      <div class="sep"></div>
+      <label for="hpd">Uren per vrije dag</label><input id="hpd" type="number" min="1" max="24" step="0.5">
+    </div>
+  </section>
+  <section class="panel">
+    <h2>Stand van zaken</h2>
+    <div class="res">
+      <div class="stat"><span class="lbl">Totaal</span><div class="num" id="tot"></div><small id="totH"></small></div>
+      <div class="stat"><span class="lbl">Opgenomen</span><div class="num" id="used"></div><small id="usedH"></small></div>
+      <div class="stat rem" id="remBox"><span class="lbl">Resterend</span><div class="num" id="rem"></div><small id="remH"></small></div>
+    </div>
+    <div class="bar" id="bar" role="img" aria-label="Opgenomen deel van het saldo"><i id="barI"></i></div>
+    <p class="warn" id="warn"></p>
+  </section>
+</div>
+
+<div class="add">
+  <label>Vrije dag, of eerste dag<input type="date" id="from"></label>
+  <label>Laatste dag (optioneel)<input type="date" id="to"></label>
+  <button class="btn primary" id="addBtn">Toevoegen</button>
+  <span class="msg" id="msg" role="status">Weekenden en feestdagen tellen niet mee.</span>
+</div>
+
+<div class="cal" id="cal"></div>
+<div class="legend">
+  <span><i style="background:var(--used)"></i>Vrije dag</span>
+  <span><i style="background:color-mix(in srgb,var(--hol) 60%,transparent);box-shadow:inset 0 0 0 .5px var(--line)"></i>Weekend</span>
+  <span><i style="box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--mute) 40%,transparent)"></i>Feestdag</span>
+  <span><i style="box-shadow:inset 0 0 0 1.5px var(--ink)"></i>Vandaag</span>
+</div>
+
+<section class="panel list">
+  <h2>Geplande dagen <span id="cnt" style="color:var(--mute);font-weight:500"></span></h2>
+  <div class="rows" id="rows"></div>
+</section>
+
+<section class="panel list">
+  <h2>Huisstijl</h2>
+  <div class="f">
+    <label>Bedrijfsnaam<input type="text" id="cn" maxlength="40"></label>
+    <label>Naam medewerker (op de export)<input type="text" id="pn" maxlength="40"></label>
+    <div><span class="lab">Bedrijfskleur</span><div class="sw" id="sw"></div></div>
+  </div>
+</section>
+</div>
+
+<script>
+const $=s=>document.querySelector(s);
+const MN=['Januari','Februari','Maart','April','Mei','Juni','Juli','Augustus','September','Oktober','November','December'];
+const pad=n=>String(n).padStart(2,'0');
+const keyD=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parse=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const fmt=n=>(+n).toLocaleString('nl-NL',{maximumFractionDigits:1});
+
+function easter(y){const a=y%19,b=Math.floor(y/100),c=y%100,d=Math.floor(b/4),e=b%4,f=Math.floor((b+8)/25),g=Math.floor((b-f+1)/3),h=(19*a+b-d-g+15)%30,i=Math.floor(c/4),k=c%4,l=(32+2*e+2*i-h-k)%7,m=Math.floor((a+11*h+22*l)/451),t=h+l-7*m+114;return new Date(y,Math.floor(t/31)-1,(t%31)+1)}
+function holidays(y){const E=easter(y),H={};
+  const add=(d,n)=>{H[keyD(d)]=n};const o=n=>new Date(E.getFullYear(),E.getMonth(),E.getDate()+n);
+  add(new Date(y,0,1),'Nieuwjaarsdag');add(E,'Eerste Paasdag');add(o(1),'Tweede Paasdag');
+  const k=new Date(y,3,27);add(k.getDay()===0?new Date(y,3,26):k,'Koningsdag');
+  if(y%5===0)add(new Date(y,4,5),'Bevrijdingsdag');
+  add(o(39),'Hemelvaartsdag');add(o(49),'Eerste Pinksterdag');add(o(50),'Tweede Pinksterdag');
+  add(new Date(y,11,25),'Eerste Kerstdag');add(new Date(y,11,26),'Tweede Kerstdag');return H}
+
+let year=new Date().getFullYear(),S,H;
+const def=()=>({hpd:8,b:[20,5,0,0],off:{}});
+function load(){try{const r=localStorage.getItem('vakplan:'+year);S=r?JSON.parse(r):def()}catch(e){S=def()}
+  if(!S||!S.off||!Array.isArray(S.b))S=def();H=holidays(year)}
+function save(){try{localStorage.setItem('vakplan:'+year,JSON.stringify(S))}catch(e){}}
+
+function summary(){
+  const hpd=+S.hpd||8,tot=S.b.reduce((a,v)=>a+(+v||0),0)*hpd,used=Object.values(S.off).reduce((a,v)=>a+v,0),rem=tot-used;
+  $('#tot').textContent=fmt(tot/hpd)+' d';$('#totH').textContent=fmt(tot)+' uur';
+  $('#used').textContent=fmt(used/hpd)+' d';$('#usedH').textContent=fmt(used)+' uur';
+  $('#rem').textContent=fmt(rem/hpd)+' d';$('#remH').textContent=fmt(rem)+' uur';
+  const neg=rem<0;$('#remBox').classList.toggle('neg',neg);$('#bar').classList.toggle('neg',neg);
+  $('#barI').style.width=(tot>0?Math.min(100,used/tot*100):(used>0?100:0))+'%';
+  $('#warn').textContent=neg?'Je zit '+fmt(-rem/hpd)+' dagen ('+fmt(-rem)+' uur) over je saldo.':'';
+}
+
+const isoWeek=dt=>{const d=new Date(dt.getFullYear(),dt.getMonth(),dt.getDate());d.setDate(d.getDate()+3-(d.getDay()+6)%7);const w=new Date(d.getFullYear(),0,4);return 1+Math.round(((d-w)/864e5-3+(w.getDay()+6)%7)/7)};
+function calendar(){
+  const el=$('#cal');el.textContent='';const today=keyD(new Date());
+  for(let m=0;m<12;m++){
+    const box=document.createElement('div');box.className='mon';
+    let n=0,hrs=0;const days=new Date(year,m+1,0).getDate();
+    for(let d=1;d<=days;d++){const k=year+'-'+pad(m+1)+'-'+pad(d);if(S.off[k]){n++;hrs+=S.off[k]}}
+    const h3=document.createElement('h3');h3.innerHTML='<b></b><span></span>';
+    h3.firstChild.textContent=MN[m];h3.lastChild.textContent=n?fmt(hrs/(+S.hpd||8))+' d':'';box.appendChild(h3);
+    const g=document.createElement('div');g.className='g';
+    ['Wk','Ma','Di','Wo','Do','Vr','Za','Zo'].forEach(x=>{const s=document.createElement('div');s.className='h';s.textContent=x;g.appendChild(s)});
+    const first=(new Date(year,m,1).getDay()+6)%7;
+    {const w0=document.createElement('div');w0.className='wk';w0.textContent=isoWeek(new Date(year,m,1));g.appendChild(w0)}
+    for(let i=0;i<first;i++)g.appendChild(document.createElement('div'));
+    for(let d=1;d<=days;d++){
+      const dt=new Date(year,m,d),k=keyD(dt),w=dt.getDay(),b=document.createElement('button');
+      if(w===1&&d>1){const c=document.createElement('div');c.className='wk';c.textContent=isoWeek(dt);g.appendChild(c)}
+      b.type='button';b.className='d';b.textContent=d;
+      const weekend=w===0||w===6,hol=H[k];
+      if(weekend)b.classList.add('we');
+      if(hol){b.classList.add('hol');b.title=hol;b.disabled=true}
+      else if(weekend)b.disabled=true;
+      if(S.off[k]){b.classList.add('off');b.disabled=false;b.setAttribute('aria-pressed','true');
+        if(S.off[k]!==(+S.hpd||8)){const s=document.createElement('small');s.textContent=fmt(S.off[k])+'u';b.appendChild(s)}}
+      if(k===today)b.classList.add('today');
+      b.setAttribute('aria-label',dt.toLocaleDateString('nl-NL',{weekday:'long',day:'numeric',month:'long'})+(hol?' ('+hol+')':''));
+      b.onclick=()=>{if(S.off[k])delete S.off[k];else S.off[k]=+S.hpd||8;save();render()};
+      g.appendChild(b);
+    }
+    box.appendChild(g);el.appendChild(box);
+  }
+}
+
+function list(){
+  const ks=Object.keys(S.off).sort(),box=$('#rows');box.textContent='';
+  $('#cnt').textContent=ks.length?'('+ks.length+')':'';
+  if(!ks.length){const p=document.createElement('p');p.className='empty';p.textContent='Nog geen vrije dagen. Klik een dag in de kalender of gebruik Toevoegen.';box.appendChild(p);return}
+  ks.forEach(k=>{
+    const r=document.createElement('div');r.className='row';
+    const s=document.createElement('span');s.textContent=parse(k).toLocaleDateString('nl-NL',{weekday:'short',day:'numeric',month:'long'});
+    const i=document.createElement('input');i.type='number';i.min=0;i.max=24;i.step=0.5;i.value=S.off[k];i.setAttribute('aria-label','Uren op '+k);
+    i.onchange=()=>{const v=Math.max(0,Math.min(24,+i.value||0));if(v===0)delete S.off[k];else S.off[k]=v;save();render()};
+    const u=document.createElement('span');u.style.flex='0 0 auto';u.style.color='var(--mute)';u.textContent='uur';
+    const x=document.createElement('button');x.className='x';x.type='button';x.textContent='×';x.setAttribute('aria-label','Verwijder '+k);
+    x.onclick=()=>{delete S.off[k];save();render()};
+    r.append(s,i,u,x);box.appendChild(r);
+  });
+}
+
+function inputs(){S.b.forEach((v,i)=>$('#b'+i).value=v);$('#hpd').value=S.hpd}
+function render(){$('#year').textContent=year;summary();calendar();list()}
+function setYear(y){save();year=y;load();inputs();render();$('#msg').textContent='Weekenden en feestdagen tellen niet mee.'}
+
+[0,1,2,3].forEach(i=>$('#b'+i).addEventListener('input',e=>{S.b[i]=Math.max(0,+e.target.value||0);save();summary()}));
+$('#hpd').addEventListener('input',e=>{const v=+e.target.value;if(v>0&&v<=24){S.hpd=v;save();summary();calendar()}});
+$('#prev').onclick=()=>setYear(year-1);$('#next').onclick=()=>setYear(year+1);
+
+$('#addBtn').onclick=()=>{
+  const f=$('#from').value,t=$('#to').value||f,msg=$('#msg');
+  if(!f){msg.textContent='Kies eerst een datum.';return}
+  let a=parse(f),b=parse(t);if(b<a)[a,b]=[b,a];
+  if(a.getFullYear()!==year){save();year=a.getFullYear();load();inputs()}
+  let n=0;
+  for(let d=new Date(a);d<=b&&d.getFullYear()===year;d.setDate(d.getDate()+1)){
+    const k=keyD(d),w=d.getDay();
+    if(w===0||w===6||H[k]||S.off[k])continue;
+    S.off[k]=+S.hpd||8;n++;
+  }
+  save();render();
+  msg.textContent=n?n+(n===1?' dag':' dagen')+' toegevoegd.':'Geen nieuwe werkdagen in deze periode.';
+  $('#from').value='';$('#to').value='';
+};
+
+
+/* Huisstijl */
+const COLORS=['#F0A92E','#E4572E','#2E7DD7','#1F9D75','#7B4FD6','#D6336C'];
+let B,DL=null;
+const rgb=c=>[1,3,5].map(i=>parseInt(c.slice(i,i+2),16));
+const isLight=c=>{const [r,g,b]=rgb(c);return (0.299*r+0.587*g+0.114*b)/255>0.6};
+const longD=k=>parse(k).toLocaleDateString('nl-NL',{weekday:'long',day:'numeric',month:'long'});
+function loadB(){try{B=JSON.parse(localStorage.getItem('vakplan:brand'))}catch(e){B=null}
+  if(!B||!/^#[0-9a-f]{6}$/i.test(B.color||''))B={name:'',person:'',color:COLORS[0]}}
+function saveB(){try{localStorage.setItem('vakplan:brand',JSON.stringify(B))}catch(e){}}
+function brand(){
+  const r=document.documentElement.style;r.setProperty('--used',B.color);r.setProperty('--usedink',isLight(B.color)?'#2A1D00':'#FFFFFF');
+  const n=B.name.trim();$('#ttl').textContent=(n?n+' ':'')+'Vrije Dagen Planner';document.title=(n?n+' | ':'')+'Vrije Dagen Planner 2027 | Vakantieplanner en verlofsaldo';
+  document.querySelectorAll('#sw button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===B.color));
+}
+function swatches(){
+  const sw=$('#sw');
+  COLORS.forEach(c=>{const b=document.createElement('button');b.type='button';b.style.background=c;b.dataset.c=c;b.setAttribute('aria-label','Kleur '+c);b.onclick=()=>{B.color=c;$('#cc').value=c;saveB();brand()};sw.appendChild(b)});
+  const i=document.createElement('input');i.type='color';i.id='cc';i.value=B.color;i.setAttribute('aria-label','Eigen kleur kiezen');
+  i.oninput=()=>{B.color=i.value;saveB();brand()};sw.appendChild(i);
+}
+$('#cn').addEventListener('input',e=>{B.name=e.target.value;saveB();brand()});
+$('#pn').addEventListener('input',e=>{B.person=e.target.value;saveB()});
+
+/* Export */
+function stats(){const hpd=+S.hpd||8,tot=S.b.reduce((a,v)=>a+(+v||0),0)*hpd,used=Object.values(S.off).reduce((a,v)=>a+v,0);return{hpd,tot,used,rem:tot-used}}
+function say(t){$('#msg').textContent=t}
+function put(name,data){
+  if(!DL){say('Exporteren is hier niet beschikbaar.');return}
+  DL.save({filename:name,data}).then(()=>say(name+' is opgeslagen.')).catch(e=>{if(!e||e.code!=='declined')say('Exporteren is niet gelukt.')});
+}
+const fname=ext=>'vrije-dagen-planner-'+((B.name.trim()||'bedrijf').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'')||'bedrijf')+'-'+year+'.'+ext;
+function exportXls(){
+  const {hpd,tot,used,rem}=stats(),L=['Wettelijke dagen','Bovenwettelijke dagen','Overgedragen vorig jaar','Extra (ADV, overig)'];
+  const ov=[[(B.name.trim()||'Vrije Dagen Planner')+' '+year],['Medewerker',B.person||''],['Uren per vrije dag',hpd],[],['Saldo','Dagen','Uren']]
+    .concat(S.b.map((v,i)=>[L[i],+v||0,(+v||0)*hpd]),[['Totaal',tot/hpd,tot],['Opgenomen',used/hpd,used],['Resterend',rem/hpd,rem]]);
+  const ks=Object.keys(S.off).sort(),rows=[['Datum','Dag','Uren','Dagen']].concat(ks.map(k=>[parse(k).toLocaleDateString('nl-NL'),parse(k).toLocaleDateString('nl-NL',{weekday:'long'}),S.off[k],S.off[k]/hpd]));
+  const w1=XLSX.utils.aoa_to_sheet(ov),w2=XLSX.utils.aoa_to_sheet(rows);
+  w1['!cols']=[{wch:28},{wch:10},{wch:10}];w2['!cols']=[{wch:14},{wch:14},{wch:8},{wch:8}];
+  const wb=XLSX.utils.book_new();XLSX.utils.book_append_sheet(wb,w1,'Overzicht');XLSX.utils.book_append_sheet(wb,w2,'Vrije dagen');
+  put(fname('xlsx'),XLSX.write(wb,{bookType:'xlsx',type:'array'}));
+}
+function exportPdf(){
+  const {hpd,tot,used,rem}=stats(),d=new window.jspdf.jsPDF({unit:'mm',format:'a4'}),[r,g,b]=rgb(B.color),ink=isLight(B.color)?[22,17,10]:[255,255,255],n=B.name.trim();
+  d.setFillColor(r,g,b);d.rect(0,0,210,30,'F');d.setTextColor(...ink);
+  d.setFont('helvetica','bold');d.setFontSize(20);d.text(n||'Vrije Dagen Planner '+year,14,14);
+  d.setFont('helvetica','normal');d.setFontSize(11);d.text((n?'Vrije Dagen Planner '+year:'')+(B.person?(n?'  |  ':'')+B.person:''),14,22);
+  [['Totaal',tot],['Opgenomen',used],['Resterend',rem]].forEach((s,i)=>{const x=14+i*62;d.setDrawColor(r,g,b);d.setLineWidth(0.8);d.line(x,40,x,56);
+    d.setFontSize(10);d.setTextColor(94,107,120);d.text(s[0],x+3,44);d.setFontSize(16);d.setFont('helvetica','bold');d.setTextColor(22,33,44);d.text(fmt(s[1]/hpd)+' dagen',x+3,51);d.setFont('helvetica','normal');d.setFontSize(9);d.setTextColor(94,107,120);d.text(fmt(s[1])+' uur',x+3,55)});
+  let y=70;const nl=()=>{if(y>278){d.addPage();y=20}};
+  d.setFontSize(10);d.setTextColor(22,33,44);
+  d.text('Saldo: '+S.b.map((v,i)=>['wettelijk','bovenwettelijk','overgedragen','extra'][i]+' '+fmt(+v||0)).join('  |  '),14,64);
+  const ks=Object.keys(S.off).sort();
+  for(let m=0;m<12;m++){
+    const mk=ks.filter(k=>parse(k).getMonth()===m);if(!mk.length)continue;
+    nl();d.setFont('helvetica','bold');d.setFontSize(12);d.setFillColor(r,g,b);d.rect(14,y-4.5,3,6,'F');d.text(MN[m],20,y);y+=7;
+    d.setFont('helvetica','normal');d.setFontSize(10);
+    mk.forEach(k=>{nl();d.text(longD(k),20,y);d.text(fmt(S.off[k])+' uur',120,y);y+=5.5});y+=4;
+  }
+  if(!ks.length)d.text('Nog geen vrije dagen gepland.',14,y);
+  d.setFontSize(8);d.setTextColor(94,107,120);d.text('Gemaakt op '+new Date().toLocaleDateString('nl-NL'),14,290);
+  put(fname('pdf'),d.output('arraybuffer'));
+}
+$('#xPdf').onclick=exportPdf;$('#xXls').onclick=exportXls;
+
+loadB();load();swatches();$('#cn').value=B.name;$('#pn').value=B.person;brand();inputs();render();
+function fallbackDL(){DL={save:({filename,data})=>{const a=document.createElement('a'),u=URL.createObjectURL(new Blob([data]));a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);return Promise.resolve()}};$('#exp').hidden=false}
+try{if(window.claude&&claude.use)claude.use('downloads').then(x=>{if(x){DL=x;$('#exp').hidden=false}else fallbackDL()}).catch(fallbackDL);else fallbackDL()}catch(e){fallbackDL()}
+</script>
+</body>
+</html>
