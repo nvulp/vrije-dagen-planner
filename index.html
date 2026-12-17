@@ -106,6 +106,24 @@ input[type=number],input[type=date],input[type=text]{width:100%;background:var(-
 .sw input[type=color]{width:38px;height:32px;padding:0;border:0;border-radius:50%;background:none}
 @media (max-width:760px){.top{grid-template-columns:1fr}.stat .num{font-size:32px}h1{font-size:30px}}
 @media (prefers-reduced-motion:reduce){.bar i,button{transition:none}}
+
+/* SEO-sectie en footer */
+.seo-section{width:calc(100% - 40px);max-width:1080px;margin:18px auto 0;padding:24px;background:var(--surface);border-radius:20px;box-shadow:var(--sh),0 0 0 .5px var(--line)}
+.seo-section h2{font-size:19px;margin-bottom:10px}
+.seo-section h3{font-size:14px;margin:16px 0 5px;font-weight:600}
+.seo-section p{color:var(--mute);font-size:13px;line-height:1.55;margin:0 0 9px;max-width:none}
+.seo-faq{margin-top:16px;border-top:1px solid var(--line)}
+.seo-faq h3{margin:14px 0 8px}
+.seo-faq details{border-bottom:1px solid var(--line);padding:10px 0}
+.seo-faq summary{font-size:13px;font-weight:600;cursor:pointer}
+.seo-faq details p{font-size:13px;line-height:1.5;margin:7px 0 0}
+.site-footer{width:calc(100% - 40px);max-width:1080px;margin:18px auto 0;padding:18px 4px 10px;color:var(--mute);font-size:13px}
+.footer-inner{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:10px}
+.footer-brand{font-weight:600;color:var(--ink)}
+.footer-description{max-width:620px;margin:4px 0 0}
+.footer-bottom{border-top:1px solid var(--line);margin-top:16px;padding-top:12px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+@media(max-width:600px){.seo-section{width:calc(100% - 28px);padding:18px}.site-footer{width:calc(100% - 28px)}.footer-bottom{display:block}.footer-bottom span{display:block;margin-top:4px}}
+
 </style>
 </head>
 <body>
@@ -174,6 +192,55 @@ input[type=number],input[type=date],input[type=text]{width:100%;background:var(-
   </div>
 </section>
 </div>
+
+
+<section class="seo-section" aria-labelledby="seo-title">
+  <h2 id="seo-title">Vrije dagen plannen voor 2027</h2>
+  <p>Met de Vrije Dagen Planner houd je eenvoudig overzicht over je vakantiedagen en verlofsaldo. Vul je wettelijke en bovenwettelijke vakantiedagen in, voeg eventueel overgedragen dagen of ADV-uren toe en plan vervolgens je vrije dagen in de jaarkalender. Je ziet direct hoeveel dagen en uren je hebt opgenomen en hoeveel saldo je nog over hebt.</p>
+
+  <h3>Zo werkt de vakantieplanner</h3>
+  <p>Je begint met het invullen van je beschikbare verlofdagen. Daarbij kun je aangeven hoeveel uur een volledige vrije dag voor jou telt. De planner rekent je saldo om naar uren en dagen. Vervolgens kun je afzonderlijke werkdagen aanklikken in de kalender of een begin- en einddatum invoeren om een periode toe te voegen. Weekenden en de opgenomen feestdagen worden automatisch overgeslagen. In het overzicht met geplande dagen kun je het aantal uren per datum aanpassen of een dag weer verwijderen.</p>
+
+  <h3>Houd grip op je verlofsaldo</h3>
+  <p>De planner maakt onderscheid tussen wettelijke vakantiedagen, bovenwettelijke vakantiedagen, overgedragen dagen en extra dagen zoals ADV. Zo kun je verschillende onderdelen van je verlofsaldo bij elkaar optellen en gedurende het jaar bijhouden. De stand van zaken wordt direct bijgewerkt wanneer je dagen toevoegt, aanpast of verwijdert. Je kunt je planning bovendien exporteren naar PDF of Excel, bijvoorbeeld om deze te bewaren of met je werkgever te bespreken.</p>
+
+  <h3>Een overzichtelijke jaarplanner</h3>
+  <p>De kalender toont het hele jaar met weeknummers. Feestdagen en weekenden zijn herkenbaar weergegeven, zodat je snel ziet welke werkdagen geschikt zijn om vrij te nemen. Je kunt tussen kalenderjaren wisselen en de huisstijl aanpassen met een bedrijfsnaam, medewerkersnaam en eigen kleur. De gegevens worden lokaal in je browser bewaard. Gebruik je een andere browser of een ander apparaat, dan worden je gegevens niet automatisch meegenomen.</p>
+
+  <div class="seo-faq">
+    <h3>Veelgestelde vragen over vakantiedagen</h3>
+    <details>
+      <summary>Kan ik mijn vakantiedagen voor 2027 plannen?</summary>
+      <p>Ja. Gebruik de jaarknoppen bovenaan de planner om naar 2027 te gaan en vul daar je beschikbare verlofsaldo in.</p>
+    </details>
+    <details>
+      <summary>Kan ik ook ADV-dagen of overgedragen dagen invoeren?</summary>
+      <p>Ja. Vul overgedragen dagen in bij ‘Overgedragen vorig jaar’ en ADV of andere extra dagen bij ‘Extra (ADV, overig)’.</p>
+    </details>
+    <details>
+      <summary>Worden weekenden en feestdagen van mijn saldo afgetrokken?</summary>
+      <p>Nee. Bij het toevoegen van een periode slaat de planner weekenden en de in de kalender opgenomen feestdagen over. Je kunt feestdagen niet als vrije dag selecteren.</p>
+    </details>
+    <details>
+      <summary>Kan ik mijn verlofplanning bewaren of delen?</summary>
+      <p>Ja. Exporteer je overzicht naar PDF of Excel. Je invoer wordt daarnaast lokaal in de browser opgeslagen.</p>
+    </details>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="footer-inner">
+    <div>
+      <div class="footer-brand">Vrije Dagen Planner</div>
+      <p class="footer-description">Een eenvoudige online vakantieplanner om je vrije dagen te plannen en je verlofsaldo bij te houden.</p>
+    </div>
+    <div>Plan overzichtelijk. Houd grip op je verlof.</div>
+  </div>
+  <div class="footer-bottom">
+    <span>© <span id="footerYear">2027</span> Vrije Dagen Planner</span>
+    <span>Gratis te gebruiken · Geen account nodig</span>
+  </div>
+</footer>
 
 <script>
 const $=s=>document.querySelector(s);
@@ -346,6 +413,7 @@ function exportPdf(){
 }
 $('#xPdf').onclick=exportPdf;$('#xXls').onclick=exportXls;
 
+document.getElementById('footerYear').textContent=new Date().getFullYear();
 loadB();load();swatches();$('#cn').value=B.name;$('#pn').value=B.person;brand();inputs();render();
 function fallbackDL(){DL={save:({filename,data})=>{const a=document.createElement('a'),u=URL.createObjectURL(new Blob([data]));a.href=u;a.download=filename;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),1000);return Promise.resolve()}};$('#exp').hidden=false}
 try{if(window.claude&&claude.use)claude.use('downloads').then(x=>{if(x){DL=x;$('#exp').hidden=false}else fallbackDL()}).catch(fallbackDL);else fallbackDL()}catch(e){fallbackDL()}
